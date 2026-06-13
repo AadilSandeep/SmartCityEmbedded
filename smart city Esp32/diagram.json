@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "author": "Senior IoT Architect",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": 118.34, "left": 201.83, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -100, "left": 150, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic", "top": -100, "left": -200, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "mq2", "top": 100, "left": -200, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 199.8,
+      "left": -189.2,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 250, "left": 100, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": -132, "left": 21, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": -50,
+      "left": 300,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": -200,
+      "left": -50,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -200,
+      "left": 0,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -150,
+      "left": -50,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-resistor", "id": "r2", "top": -150, "left": 0, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:21", "oled:SDA", "green", [ "v0" ] ],
+    [ "esp:22", "oled:SCL", "green", [ "v0" ] ],
+    [ "esp:3V3", "oled:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "oled:GND", "black", [ "v0" ] ],
+    [ "esp:15", "dht:SDA", "blue", [ "v0" ] ],
+    [ "esp:3V3", "dht:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "dht:GND", "black", [ "v0" ] ],
+    [ "esp:5", "ultrasonic:TRIG", "purple", [ "v0" ] ],
+    [ "esp:18", "ultrasonic:ECHO", "purple", [ "v0" ] ],
+    [ "esp:5V", "ultrasonic:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "ultrasonic:GND", "black", [ "v0" ] ],
+    [ "esp:34", "mq2:SIG", "yellow", [ "v0" ] ],
+    [ "esp:3V3", "mq2:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "mq2:GND", "black", [ "v0" ] ],
+    [ "esp:13", "servo:PWM", "orange", [ "v0" ] ],
+    [ "esp:5V", "servo:V+", "red", [ "v0" ] ],
+    [ "esp:GND.1", "servo:GND", "black", [ "v0" ] ],
+    [ "esp:12", "relay:IN", "white", [ "v0" ] ],
+    [ "esp:5V", "relay:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "relay:GND", "black", [ "v0" ] ],
+    [ "esp:14", "buzzer:PIEZO", "purple", [ "v0" ] ],
+    [ "esp:GND.1", "buzzer:GND", "black", [ "v0" ] ],
+    [ "esp:4", "btn:1.l", "gray", [ "v0" ] ],
+    [ "esp:GND.1", "btn:2.l", "black", [ "v0" ] ],
+    [ "esp:2", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "led_red:A", "red", [ "v0" ] ],
+    [ "esp:GND.1", "led_red:C", "black", [ "v0" ] ],
+    [ "esp:0", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "led_green:A", "green", [ "v0" ] ],
+    [ "esp:GND.1", "led_green:C", "black", [ "v0" ] ],
+    [ "buzzer:2", "esp:14", "green", [ "v38.4", "h-86.8", "v144" ] ],
+    [ "buzzer:1", "esp:GND.3", "green", [ "v19.2", "h67.2", "v115.2" ] ]
+  ],
+  "dependencies": {}
+}
